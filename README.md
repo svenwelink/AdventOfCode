@@ -12,4 +12,5 @@ Still a lot of things to do
 2022: Started 2 ⭐ <br>
 2023: Started 31 ⭐ <br>
 2024: Started 10 ⭐ <br>
-2025: ✅ 24⭐
+2025: ✅ 24⭐ <br>
+2026: Started 2 ⭐
