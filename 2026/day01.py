@@ -25,3 +25,22 @@ def RunPartOne(data):
     return prod(items)
 
 print(RunPartOne(input))
+
+def GetXLeastCommonItemFromList(lst):
+    return min(set(lst), key=lst.count)
+
+def GetXLeastCommenItems(lst, iterations:int = 1):
+    items = []
+    for iter in range(iterations):
+        LeastCommonItems = (GetXLeastCommonItemFromList(lst))
+        lst = [x for x in lst if x != LeastCommonItems]
+        items.append(LeastCommonItems)
+        
+    return items
+
+def RunPartTwo(data):
+    lst = GetIntergerList(data)
+    items = GetXLeastCommenItems(lst, iterations=3)
+    return prod(items)
+
+print(RunPartTwo(input))
