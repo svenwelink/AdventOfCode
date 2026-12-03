@@ -1,6 +1,5 @@
 import utils
 
-test =  [x.strip() for x in utils.importData("data/test.txt")]
 data =  [x.strip() for x in utils.importData("data/day03.txt")]
 
 def GetCornerIds(data:list):
@@ -37,10 +36,8 @@ def GetPossibleNextCornersClockWise(RowId, ColId, CornerPoints):
     return CornersToCheck
 
 def GetOtherTwoPoints(PointOne:list, PointTwo:list):
-    DeltaX = PointTwo[0] - PointOne[0]
-    DeltaY = PointTwo[1] - PointOne[1]
-    PointThree = [PointTwo[0] + DeltaY, PointTwo[1] - DeltaX]
-    PointFour = [PointOne[0] + DeltaY,  PointOne[1] - DeltaX ]
+    DeltaX, DeltaY = PointTwo[0] - PointOne[0], PointTwo[1] - PointOne[1]
+    PointThree, PointFour = [PointTwo[0] + DeltaY, PointTwo[1] - DeltaX], [PointOne[0] + DeltaY,  PointOne[1] - DeltaX]
     return PointThree, PointFour
 
 def CheckIfPointsValid(PointX:list, nrows:int, ncols:int):
