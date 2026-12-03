@@ -27,3 +27,23 @@ def RunPartOne(data, SquareCounter = 0):
     return(SquareCounter)
 
 print(RunPartOne(data))
+
+def GetPossibleNextCornersClockWise():
+    # Slim maken door niet te ver te kijken, Diagonale lijn denkbaar toevoegen.
+    return 
+
+def GetDeltaDistance(PointOne:list, PointTwo:list):
+    return
+
+def CheckIfCornerPointExist(PointToCheck:list):
+    if 1==1:
+        return True
+    return False
+
+def CheckIfSquareExists(PointThree:list, PointFour:list):
+    if CheckIfCornerPointExist(PointThree):
+        if CheckIfCornerPointExist(PointFour):
+            return True
+    return False
+
+print(GetCornerIds(test))
