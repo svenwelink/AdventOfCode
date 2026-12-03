@@ -1,7 +1,6 @@
 import utils
 from math import prod
 
-test = utils.importData("data/test.txt")
 input = utils.importData("data/day01.txt")
 
 def GetIntergerList(dirtyList):
