@@ -1,28 +1,40 @@
 import utils
-import fnmatch
+import re
 
 test =  [x.strip() for x in utils.importData("data/test.txt")]
 data =  [x.strip() for x in utils.importData("data/day04.txt")]
 
 def TrySolution(code:str, length:int):
-    CodeToCheck = code[0:length]
+    CodeKey = code[0:length]
     for StepId in range(length, len(code), length):
-        PartTwoToCheck = code[StepId:StepId+length]
-        if '?' in CodeToCheck and len(CodeToCheck) == len(PartTwoToCheck):
-            CodeToCheck = UpdateWildcardInCode(CodeToCheck, PartTwoToCheck)
-    
-        if len(fnmatch.filter([PartTwoToCheck], CodeToCheck)) != 1:
-            if len(PartTwoToCheck) < len(CodeToCheck):
-                if len(fnmatch.filter([PartTwoToCheck], CodeToCheck[0:len(PartTwoToCheck)])) == 1:
-                    return True
-            else: 
-                return False
+        CodeToCheck = code[StepId:StepId+length]
+        if '.' in CodeKey and len(CodeToCheck) == len(CodeKey):
+            CodeKey = UpdateWildcardInCode(CodeKey, CodeToCheck)
+
+        if not FindMatchRegex(CodeKey, CodeToCheck):
+            return False
     return True
+
+def FindMatchRegex(CodeKey:str, CodeToSearch:str):
+    if len(CodeKey) == len(CodeToSearch):
+        if len(re.findall(CodeToSearch, CodeKey)) == 1:
+            return True
+        else:
+            return False
+    else: 
+        SubstringCodeKey, CodeToSearch = UpdateCodesForLastStringPart(CodeKey, CodeToSearch)
+        return FindMatchRegex(CodeToSearch, SubstringCodeKey)
+
+def UpdateCodesForLastStringPart(CodeKey:str, CodeToSearch:str):
+    SubstringCodeKey = CodeKey[0:len(CodeToSearch)]
+    CodeToSearch = UpdateWildcardInCode(CodeToSearch, SubstringCodeKey)
+    CodeToSearch = UpdateWildcardInCode(CodeToSearch, '-' * len(CodeToSearch))
+    return SubstringCodeKey, CodeToSearch
 
 def UpdateWildcardInCode(CodeOne:str, CodeTwo:str):
     CodeOne = list(CodeOne)
     for i in range(len(CodeOne)):
-        if CodeOne[i] == '?':
+        if CodeOne[i] == '.':
             CodeOne[i] = CodeTwo[i]
     CodeOneString = ''.join(CodeOne)
     return CodeOneString
@@ -34,9 +46,8 @@ def FindLowestRepeatedSequence(code:str):
 
 def RunPartOne(data, TotalSum=0):
     for row in data:
-        print(FindLowestRepeatedSequence(row))
-        TotalSum += FindLowestRepeatedSequence(row)
+        RowRegexFriendly = row.replace('?', '.')
+        TotalSum += FindLowestRepeatedSequence(RowRegexFriendly)
     return TotalSum
 
-FindLowestRepeatedSequence(test[4])
-print(RunPartOne(test))
+print(RunPartOne(data))
