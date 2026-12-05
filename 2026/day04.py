@@ -1,7 +1,6 @@
 import utils
 import re
 
-test =  [x.strip() for x in utils.importData("data/test.txt")]
 data =  [x.strip() for x in utils.importData("data/day04.txt")]
 
 def TrySolution(code:str, length:int):
