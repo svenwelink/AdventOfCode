@@ -45,3 +45,23 @@ def RunPartOne(data):
     return sum(ResultList)
 
 print(RunPartOne(data))
+
+# bfs solution
+def RunPartTwo(data):
+    Results, StartingPoints = [], [0]
+    while len(StartingPoints) > 0:
+        NextStartingPoints = []
+
+        for point in StartingPoints:
+            for instruction in data:
+                PossibleValue = EvaluateButton(point, instruction)
+                if PossibleValue < 10000 and PossibleValue not in Results and PossibleValue not in StartingPoints and PossibleValue not in NextStartingPoints:
+                    NextStartingPoints.append(PossibleValue)
+
+        for point in StartingPoints:
+            Results.append(point)
+        StartingPoints = NextStartingPoints
+
+    return sum(Results)
+
+print(RunPartTwo(data))
