@@ -51,3 +51,14 @@ def RunPartOne(data, TotalSum=0):
     return TotalSum
 
 print(RunPartOne(data))
+
+def CreateBigString(StringList:list):
+    LongString = StringList[0]
+    for i in range(1, len(StringList)):
+        LongString += StringList[i]
+    return LongString
+
+def RunPartTwo(data):
+    return RunPartOne([CreateBigString(data)])
+
+print(RunPartTwo(data))
